@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #F4F3EB;
+    color: #17231D;
+    font-family: var(--font-sans);
+    margin: 0;
+  }
+
+  .dark body {
+    background-color: #0E1713;
+    color: #F2F0E6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+[data-font="jakarta-mono"] h1,
+[data-font="jakarta-mono"] h2,
+[data-font="jakarta-mono"] h3,
+[data-font="jakarta-mono"] .font-display {
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+[data-smooth="false"] {
+  scroll-behavior: auto;
+}
+
+.okapi-divider {
+  height: 10px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #D4A537 0px,
+    #D4A537 12px,
+    transparent 12px,
+    transparent 24px
+  );
+}
+
+@keyframes himaraKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes himaraFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.himara-ken-burns {
+  animation: himaraKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.himara-float {
+  animation: himaraFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes himaraFlagWave {
+  0%, 100% {
+    transform: scale(1.03) skewY(0deg);
+  }
+  50% {
+    transform: scale(1.06) skewY(-1.2deg);
+  }
+}
+
+@keyframes himaraGlobeSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes himaraOrbitCw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes himaraOrbitCcw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.himara-flag-wave {
+  animation: himaraFlagWave 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.himara-globe-spin {
+  animation: himaraGlobeSpin 48s linear infinite;
+  will-change: transform;
+}
+
+.himara-orbit-cw {
+  animation: himaraOrbitCw 34s linear infinite;
+  will-change: transform;
+}
+
+.himara-orbit-ccw {
+  animation: himaraOrbitCcw 34s linear infinite;
+  will-change: transform;
+}
+
+@keyframes himaraPanelFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.himara-panel-motion {
+  background-color: #ffffff;
+  background-image: none;
+  animation: none;
+}
+
+.dark .himara-panel-motion {
+  background-color: #13201a;
+  background-image: none;
+  animation: none;
+}
+
+.himara-panel-soft-motion {
+  background-color: #faf9f5;
+  background-image: none;
+  animation: none;
+}
+
+.dark .himara-panel-soft-motion {
+  background-color: #17261f;
+  background-image: none;
+  animation: none;
+}
+
+.himara-panel-dark-motion {
+  background-color: #113b2b;
+  background-image: none;
+  animation: none;
+}
+
+.dark .himara-panel-dark-motion {
+  background-color: #0d241b;
+  background-image: none;
+  animation: none;
+}
+
+[data-smooth="false"] .himara-ken-burns,
+[data-smooth="false"] .himara-float,
+[data-smooth="false"] .himara-flag-wave,
+[data-smooth="false"] .himara-globe-spin,
+[data-smooth="false"] .himara-orbit-cw,
+[data-smooth="false"] .himara-orbit-ccw,
+[data-smooth="false"] .himara-panel-motion,
+[data-smooth="false"] .himara-panel-soft-motion,
+[data-smooth="false"] .himara-panel-dark-motion {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
