@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: himara-boutique
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: DATA_DIR
+        value: ./.data
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: HIMARA_ADMIN_2FA_PIN
+        sync: false
+      - key: HIMARA_BACKUP_SECRET
+        sync: false
+      - key: HIMARA_ORDER_HMAC_SECRET
+        sync: false

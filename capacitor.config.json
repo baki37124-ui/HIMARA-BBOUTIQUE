@@ -1,0 +1,12 @@
+{
+  "appId": "com.himara.boutique",
+  "appName": "Himara Boutique",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
