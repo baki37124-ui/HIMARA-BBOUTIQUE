@@ -1,0 +1,20 @@
+name: dezip
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  dezip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in *; do
+            if [ -f "$f" ] && file -b "$f" | grep -q "^Zip archive"; then
+              unzip -o "$f" -x ".env" "*/.env" "*node_modules/*"
+              rm "$f"
+            fi
+          done
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "ZIP decompresse" && git push)
