@@ -14,6 +14,7 @@ jobs:
               rm "$f"
             fi
           done
+          chmod -R u+rwX .
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A
